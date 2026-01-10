@@ -1,142 +1,92 @@
 <!DOCTYPE html>
-<html lang="en">
-
-  <head>
+<html lang="id">
+<head>
     <meta charset="UTF-8">
-    <title>My Portofolio</title>
-    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro" rel="stylesheet"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebP Optimizer - Auto Resize</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 40px auto; text-align: center; background: #f4f4f9; color: #333; }
+        .card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        input[type="file"] { margin: 20px 0; border: 1px solid #ddd; padding: 10px; border-radius: 5px; width: 100%; }
+        .info { font-size: 0.9em; color: #666; margin-bottom: 20px; }
+        #preview { max-width: 100%; height: auto; border-radius: 8px; margin-top: 15px; display: none; border: 1px solid #eee; }
+        .btn-download { background: #007bff; color: white; padding: 12px 25px; text-decoration: none; border-radius: 8px; display: none; margin-top: 20px; font-weight: bold; transition: 0.3s; }
+        .btn-download:hover { background: #0056b3; }
+        .stats { margin-top: 10px; font-weight: bold; color: #28a745; display: none; }
+    </style>
+</head>
+<body>
 
-<link href="https://fonts.googleapis.com/css?family=Pacifico" rel="stylesheet"> 
-
-<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-
-<meta name="viewport" content="width=device-width, initial-scale=1"><link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css'><link rel="stylesheet" href="./style.css">
-
-  </head>
-    
-  <body>
-  <!-- navbar -->
-<nav class="navbar navbar-default">
-  <div class="container">
-    <div class="navbar-header">
-      
-      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#mynav">
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-     </button>
-                                                                                      
-      <a class="navbar-brand vixnivbar" id="mypage" href="#">Vixniv</a>
+    <div class="card">
+        <h2>WebP Resizer & Converter</h2>
+        <p class="info">Gambar akan otomatis dikecilkan ke lebar maksimal 1200px untuk menghemat ukuran file tanpa merusak ketajaman visual.</p>
+        
+        <input type="file" id="upload" accept="image/*">
+        
+        <div id="stats" class="stats"></div>
+        <img id="preview" alt="Hasil Konversi">
+        <br>
+        <a id="downloadBtn" class="btn-download">Simpan Gambar WebP</a>
     </div>
-    
-    <div class="collapse navbar-collapse" id="mynav">
-    <ul class="nav navbar-nav navbar-right vnav">
-      <li class="active"><a href="#">Home</a></li>
-      <li><a href="#porto">Portofolio</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    </div>
-    
-  </div>
-</nav>
 
-<!-- header -->
-<div class="container-fluid header1 text-center marginb">
-  <h3 class="h3v marginb">Hi!</h3>
-  <img class="img-responsive img-circle center-block pimg marginb" src="https://dl.dropboxusercontent.com/s/lsyb5n4ae4f5g8g/vixnivProfile.png" alt="profile">
-  <h3 class="h3v2">My name is Vixniv, <br>i'm UI/UX designer and front-end developer</h3>
-</div>
+    <script>
+        const upload = document.getElementById('upload');
+        const preview = document.getElementById('preview');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const stats = document.getElementById('stats');
 
-<!-- porto -->
-<div class="container marginb" id="porto">
-  <h3 class="h3v2 text-center">Portofolio</h3><hr>
-  <div class="row">
-    
-    <div class="col-sm-6">
-      <div class="thumbnail">
-        <a class="cap2" href="#">
-          <img src="https://www.walldevil.com/wallpapers/w09/anime-artwork-sunset-anime-girls-clouds-fantasy-art-rooftops.jpg" target="_blank" class="img-responsive">
-          <div class="caption text-center">
-            <p>Sunset</p>
-          </div>
-        </a>
-      </div>
-    </div>
-    
-    <div class="col-sm-6">
-      <div class="thumbnail">
-        <a class="cap2" href="#">
-          <img src="http://creatorsuperfest.com/wp-content/uploads/2017/02/1920-1.jpg" target="_blank" class="img-responsive">
-          <div class="caption text-center">
-            <p>Doki-doki</p>
-          </div>
-        </a>
-      </div>
-    </div>
-    
-  </div>
-  
-  
-  <div class="row">
-    
-    <div class="col-sm-6">
-      <div class="thumbnail">
-        <a class="cap2" href="#">
-          <img src="https://i.pinimg.com/originals/fc/ff/36/fcff36993e764017ce02b97106147c49.jpg" target="_blank" class="img-responsive">
-          <div class="caption text-center">
-            <p>Lamps</p>
-          </div>
-        </a>
-      </div>
-    </div>
-    
-    <div class="col-sm-6">
-      <div class="thumbnail">
-        <a class="cap2" href="#">
-          <img src="http://creatorsuperfest.com/wp-content/uploads/2017/02/john_01.jpg" target="_blank" class="img-responsive">
-          <div class="caption text-center">
-            <p>Witch World</p>
-          </div>
-        </a>
-      </div>
-    </div>
-    
-  </div>
-  
-  <a href="#" style="color:#525252;"><h3 class="marginb h3v3 text-center">See more <i class="fa fa-angle-right"></i></h3></a>
-  
-</div>
+        upload.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
 
-<!-- contact -->
-<div class="container">
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = function(event) {
+                const img = new Image();
+                img.src = event.target.result;
+                
+                img.onload = function() {
+                    // KONFIGURASI RESIZE
+                    const MAX_WIDTH = 1200; // Lebar maksimal agar tetap tajam tapi ringan
+                    let width = img.width;
+                    let height = img.height;
 
-<h3 class="h3v2 text-center" id="contact">Get in touch</h3><hr>
-<form class="text-center marginb" action="#">
-  <div class="form-group">
-    <label for="email">Email:</label>
-      <input type="email" class="form-control" name="email" placeholder="Your email address" style="width:300px;margin:auto;">
-  </div>
-  
-  <button type="button" class="btn btn-default">Send</button>
-</form>
-  
-</div>
+                    // Hitung rasio agar tidak gepeng
+                    if (width > MAX_WIDTH) {
+                        height = Math.round((MAX_WIDTH / width) * height);
+                        width = MAX_WIDTH;
+                    }
 
-<!-- footer -->
-<div class="footer text-center">
-  <div class="sosmed marginb">
-    <a href="#"><i class="fa fa-dribbble fa-2x fav" aria-hidden="true"></i></a>
-    <a href="#"><i class="fa fa-facebook fa-2x fav" aria-hidden="true"></i></a>
-    <a href="#"><i class="fa fa-instagram fa-2x fav" aria-hidden="true"></i></a>
-  </div>
-  
-  <a href="#mypage"><i class="fa fa-caret-up fa-2x fav"></i></a>
-  <h4 class="h4v">Made with <i class="fa fa-heart" style="color:red;"></i> by <span style="font-family: 'Pacifico', cursive;letter-spacing: 0;">Vixniv</span> in Jakarta</br>Illustration by John Hathway</h4>
-    
-</div>
-    <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js'></script>
-<script src='https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/js/bootstrap.min.js'></script><script  src="./script.js"></script>
+                    // Gambar ke Canvas
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    
+                    // Gunakan imageSmoothingEnabled agar hasil resize tidak pecah
+                    ctx.imageSmoothingEnabled = true;
+                    ctx.imageSmoothingQuality = 'high';
+                    ctx.drawImage(img, 0, 0, width, height);
 
-  </body>
-  
+                    // Konversi ke WebP (Kualitas 0.85 adalah sweet spot antara size & quality)
+                    const webpDataUrl = canvas.toDataURL('image/webp', 0.85);
+
+                    // Tampilkan Hasil
+                    preview.src = webpDataUrl;
+                    preview.style.display = 'block';
+                    
+                    // Stats
+                    stats.innerHTML = `Dimensi Baru: ${width}px x ${height}px`;
+                    stats.style.display = 'block';
+
+                    // Tombol Download
+                    downloadBtn.href = webpDataUrl;
+                    downloadBtn.download = file.name.replace(/\.[^/.]+$/, "") + "_optimized.webp";
+                    downloadBtn.style.display = 'inline-block';
+                };
+            };
+        });
+    </script>
+
+</body>
 </html>
